@@ -74,4 +74,20 @@ The packet recieved (in bytes):
 [8, 42, 192, 0, 0, 14, 32, 1, 7, 0, 0, 0, 42, 0, 0, 24, 42, 192, 0, 0, 0]
 ```
 Since n is 2 by default and only one response comes program will need to be terminated by an interrupt.
-The usage of this subcommand can be learned by 
+The usage of this subcommand can be learned by `cargo run exec_func --help. For example, usage of this subcommand is like this;
+```
+client-exec_func 
+Sends a request to execute a function defined
+
+USAGE:
+    client exec_func [OPTIONS]
+
+FLAGS:
+    -h, --help       Prints help information
+    -V, --version    Prints version information
+
+OPTIONS:
+    -a <args>             arguments of the function
+    -f <func_name>        func_id of the function
+
+```
