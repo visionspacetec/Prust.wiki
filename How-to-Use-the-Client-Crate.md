@@ -74,3 +74,4 @@ The packet recieved (in bytes):
 [8, 42, 192, 0, 0, 14, 32, 1, 7, 0, 0, 0, 42, 0, 0, 24, 42, 192, 0, 0, 0]
 ```
 Since n is 2 by default and only one response comes program will need to be terminated by an interrupt.
+The usage of this subcommand can be learned by 
