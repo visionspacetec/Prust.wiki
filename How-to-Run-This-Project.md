@@ -14,10 +14,12 @@ cargo install cargo-binutils
 rustup component add llvm-tools-preview
 rustup target add thumbv7em-none-eabihf
 ```
-For installing gdb-multiarch and openocd you can type;
+For installing gdb-multiarch you can type;
 ```
-sudo apt install gdb-multiarch openocd
+sudo apt install gdb-multiarch
 ```
+(New) Important: If you have openocd from apt you should uninstall it, instead install openocd binaries with xmp.
+Instructions are [here](https://xpack.github.io/openocd/install/) to install it with xpm. After that you can add the installed openocd binary to the PATH variable.
 ### Compiling
 ```
 cargo build
