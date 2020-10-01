@@ -255,7 +255,10 @@ The packet recieved (in bytes):
 [8, 42, 192, 0, 0, 14, 32, 1, 7, 0, 0, 0, 42, 0, 0, 24, 42, 192, 0, 0, 0]
 ```
 ## Enabling/Disabling periodic reporting of a Housekeeping parameter
-After creating a housekeeping parameter you can run
-```cargo run -- -n 1 periodic_dis 0```
-or 
+After creating a housekeeping parameter you can run   
+
+```cargo run -- -n 1 periodic_dis 0```   
+
+or   
+ 
 ```cargo run -- -n 99 periodic_en 0```
