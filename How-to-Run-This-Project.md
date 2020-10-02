@@ -25,21 +25,20 @@ Instructions are [here](https://xpack.github.io/openocd/install/) to install it 
 cargo build
 ```
 ### To deploy to the board
-To deploy the program to the board there are two alternatives.
-First one is to use cargo flash tool like this;
-```
-cargo flash --bin serve --chip stm32l476rgt --release
-```
-Second one includes using openocd and gdb. First run openocd server;
+To deploy the program to the board opening in debug mode is enough.
+To run the debugger server first run openocd server;
 ```
 openocd
 ```
-Then after the expected message type;
+On another terminal type
 ```
-cargo run --release
+cargo run
 ```
-Now the debugger is connected but we won't need it anymore since the program is loaded to the board, so we can close both terminals after ensuring
-the programs ran expectedly at the start. After pressing the Reset button on the board (black button), all is done!
+Now the debugger is connected. If we want to monitor the execution of the program debugger is useful but can close these programs since the program is loaded to the board, so we can close both terminals after ensuring
+the programs ran expectedly at the start. After pressing the Reset button on the board (black button), all is done!   
+
+To send a query go to the /client directory. To send and receive packets you can use the client crate.
+Check "How to Use The Client Crate" for more information.
 
 ## Testing PUS crate
 For unit testing the spp crate enter;
@@ -48,19 +47,3 @@ cd pus
 cargo utest
 
 ```
-## Service Provider
-To open the server (service provider). 
- ```
- openocd
- ```
- and run
- ```
- cargo run
- ```
-Once the program is loaded you can close openocd and the gdb debugger and press the reset button of the board. The
-server should be running. You can also use cargo flash to deploy the binary.
-```
-cargo flash --chip stm32l476rgt --release
-```
-To send a query go to the /client directory. To send and receive packets you can use the client crate.
-Check "How to Use The Client Crate" for more information.
