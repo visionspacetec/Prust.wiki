@@ -136,3 +136,56 @@ selman@selman-G3-3590:~/Documents/Prust/client$ cargo run new_led 1
 Success
 PrimaryHeader { ver_no: 0, type_flag: false, sec_header_flag: true, apid: 2, seq_flags: (true, true), packet_name: 0, data_len: 14 }
 ```
+# Convention To Add A Function
+The rules to add another function to the function map are below   
+
+1. Add the function to src/server/func_man/functions.rs. Any description to the function can be added as a comment above the function with a "///" comment. Important Note: Main function name shouldn't start with pre word. For example ```pub fn prefix()``` or pub fn ```pre_init()``` functions are not valid with this convention.
+Example:
+```rust
+/// Uses user1_1 from SHARED_PER global variable.
+pub fn turn_led(turn: bool) -> Result<(), Error> {
+    cortex_m::interrupt::free(|cs| -> Result<(), Error> {
+        if turn {
+            SHARED_PER
+                .borrow(cs)
+                .try_borrow_mut()?
+                .as_mut()?
+                .user1_1
+                .set_high()
+                .unwrap();
+            Ok(())
+        } else {
+            SHARED_PER
+                .borrow(cs)
+                .try_borrow_mut()?
+                .as_mut()?
+                .user1_1
+                .set_low()
+                .unwrap();
+            Ok(())
+        }
+    })
+}
+```
+2. Write a wrapper function that complies to the rust```pub fn pre_xxx(args:&Vec::<u8>) -> Result<(),Error>``` signature. Parsing and converting the arguments should be done here.
+For example:
+```rust
+/// Parses the arguments for turn_led
+pub fn pre_turn_led(args: &Vec<u8>) -> Result<(), Error> {
+    if args.len() != 1 {
+        return Err(Error::InvalidArg);
+    } else {
+        turn_led(args[0] != 0)
+    }
+}
+```
+3. Add the wrapper function you created to the funcs hashmap in src/server.rs file handle_packets function.  
+For example:
+```rust
+/* FUNCTION MAP AREA START */
+    let funcs: HashMap<FuncId, fn(&Vec<u8>) -> Result<(), Error>> = pus::map!(
+        create_func_id("turn_led") => pre_turn_led as fn(&Vec::<u8>)->Result<(),Error>,
+        create_func_id("set_led") => pre_set_led as fn(&Vec::<u8>)->Result<(),Error>
+    );
+/* FUNCTION MAP AREA END */
+```
