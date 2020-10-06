@@ -136,7 +136,7 @@ selman@selman-G3-3590:~/Documents/Prust/client$ cargo run new_led 1
 Success
 PrimaryHeader { ver_no: 0, type_flag: false, sec_header_flag: true, apid: 2, seq_flags: (true, true), packet_name: 0, data_len: 14 }
 ```
-# Convention To Add A Function
+# Conventions To Add A Function
 The rules to add another function to the function map are below   
 
 1. Add the function to src/server/func_man/functions.rs. Any description to the function can be added as a comment above the function with a "///" comment. Important Note: Main function name shouldn't start with pre word. For example ```pub fn prefix()``` or pub fn ```pre_init()``` functions are not valid with this convention.
@@ -188,4 +188,16 @@ For example:
         create_func_id("set_led") => pre_set_led as fn(&Vec::<u8>)->Result<(),Error>
     );
 /* FUNCTION MAP AREA END */
+```
+# Listing Added Functions
+In the repository, there is a python script which lists all the functions it can be used as below:
+```
+$~/Documents/Prust$ python3 list_funcs.py 
+User functions defined in functions are listed below:
+
+Signature:  fn turn_led(turn: bool) -> Result<(), Error> 
+Description:  Uses user1_1 from SHARED_PER global variable.
+
+Signature:  fn set_led(led_no: u8, turn: bool) -> Result<(), Error> 
+Description:  Uses user1_1, user1_2 from SHARED_PER global variable.
 ```
