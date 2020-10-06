@@ -193,7 +193,7 @@ For example:
 In the repository, there is a python script which lists all the functions it can be used as below:
 ```
 $~/Documents/Prust$ python3 list_funcs.py 
-User functions defined in functions are listed below:
+User functions defined are listed below:
 
 Signature:  fn turn_led(turn: bool) -> Result<(), Error> 
 Description:  Uses user1_1 from SHARED_PER global variable.
