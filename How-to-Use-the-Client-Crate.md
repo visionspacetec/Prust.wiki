@@ -1,5 +1,7 @@
 ## Usage
-To see the usage of the client crate after entering the Prust/client run `cargo run help`. The usage currently being used is shown below;
+TODO: Update with new usage but keeping it because they are similar.  
+To see the usage of the client crate after entering the Prust/client run `cargo run help`. The usage currently being used is shown below;  
+
 ```
 USAGE:
     client [OPTIONS] [SUBCOMMAND]
