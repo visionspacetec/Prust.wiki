@@ -32,8 +32,27 @@ All details about the configurations can be found on the *.ioc file but this is 
 **Rust Lib**  
 Now we will switch to Rust as our OS will do when working, context switching between rust binary to c binary without knowing. You will need rust nightly. You can set it with ``rustup default nightly`` command. 
 
-Write the Rust Crate.  
-Create the shim file.  
+You can clone [Prust-RTOS](https://github.com/visionspacetec/Prust-RTOS) and change src/hal module and adapt it to your device and requirements.
+But this is a summary of what I did.
+* Created an staticlib crate.
+* Don't forget adding  ![no_std].
+* Wrote an entry function.
+* Provided a global allocator by wrapping FreeRTOS malloc/free functions
+* Provided OOM and PanicHandler functions.
+Used cbindgen tool to autogenerate a c header file for prust in build directory by writing a build.rs file. After compiling the crate you will get a file like libprust_rtos.a. You should create a prust_rtos.h file in the same directory.
+
+### Linking
+Given that you can successfully compile a no_std staticlib with an external declared entry function and you have libprust_rtos.a file and prust_rtos.h file in the build directory, you can now link you binary files.
+
+This is how I did it on STM32CubeIDE:
+Go to project properties -> c/c++ build -> settings -> MCU G++ linker -> Libraries.  
+As -L parameter add the directory where *.a file is created as the -l parameter add prust_rtos if you file name libprust_rtos.a, so x for libx.  
+
 Link the rust file.
 Check out the IDE's link setting and link the rust staticlib.   
-You can see more on [here](https://rust-embedded.github.io/book/interoperability/rust-with-c.html)
+You can see more on [here](https://rust-embedded.github.io/book/interoperability/rust-with-c.html) about external functions. 
+
+Note: So the external declared prust_main function is defined in Rust code. The C code shouldn't compile without prust_main being defined in Rust.
+
+# Run
+You can simply run it with the run or debug buttons from the IDE.
