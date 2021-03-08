@@ -1,1 +1,1 @@
-This wiki contains a collection of tutorials and some details for Prust and its tools
+This wiki contains a collection of tutorials and some details for Prust and its tools.
