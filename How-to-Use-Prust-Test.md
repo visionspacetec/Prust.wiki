@@ -1,10 +1,10 @@
 ## Usage
-This has an interactive CLI interface right now. You can simply type
+After installing, to run
 ```
-cargo run
+prust_test
 ```
 Then you will see the list of ports connected.  
-Enter your device index from the list and you opened the CLI!
+Enter your device index from the list when prompted then you may use the CLI!
 You can get help by:
 ```
 >> help
